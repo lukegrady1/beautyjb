@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
 import { ArchFrame } from "@/components/ArchFrame";
-import { BeforeAfterSlider } from "@/components/BeforeAfterSlider";
+// import { BeforeAfterSlider } from "@/components/BeforeAfterSlider"; // restore with the before & after slider
 import { BookButton, TextLink } from "@/components/Button";
 import { CTABand } from "@/components/CTABand";
 import { FAQ } from "@/components/FAQ";
@@ -43,7 +43,7 @@ export default async function ServiceDetail({ params }: Params) {
   const path = `/services/${s.slug}/`;
   const faq = published(s.faq);
   const related = s.related.map(getService).filter((x) => x !== undefined);
-  const pair = s.beforeAfter?.[0];
+  // const pair = s.beforeAfter?.[0]; // restore with the before & after slider
 
   return (
     <>
@@ -117,7 +117,10 @@ export default async function ServiceDetail({ params }: Params) {
             <h2 id="who-heading" className="h2 mt-4">
               A good fit <em>if</em> you want&hellip;
             </h2>
-            <ul className="mt-8 space-y-4">
+          </div>
+          {/* The list takes the right-hand column while the before & after slider is hidden. */}
+          <div className="lg:col-span-7" data-reveal>
+            <ul className="space-y-4 lg:mt-2">
               {s.forWho.map((w) => (
                 <li key={w} className="flex gap-3 border-b border-line pb-4 text-ink">
                   <Check aria-hidden size={20} strokeWidth={1.5} className="mt-1 shrink-0 text-accent" />
@@ -126,12 +129,14 @@ export default async function ServiceDetail({ params }: Params) {
               ))}
             </ul>
           </div>
+          {/* Before & after: hidden until we have real before/after photos (Nov 2026).
           {pair && (
             <div className="lg:col-span-7" data-reveal>
               <BeforeAfterSlider before={pair.before} after={pair.after} label={pair.alt} className="aspect-[4/5] sm:aspect-[3/2]" />
               <p className="mt-3 text-[14px]">Drag the gold handle to compare before and after.</p>
             </div>
           )}
+          */}
         </div>
       </section>
 

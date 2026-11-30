@@ -7,8 +7,7 @@ import { site } from "@/content/site.config";
   light pill (see Footer).
 */
 /**
- * `compact` = the header size: as wide as the phone header allows next to the
- * "Request Appointment" button (screen width − 232px), capped at 124px on phones and 176px from 640px up.
+ * `compact` = the header size: 124px wide on phones, 176px from 640px up.
  * The mobile menu uses the same prop, so the logo never changes size between them.
  */
 export function Logo({ compact = false, priority = false, className = "" }: { compact?: boolean; priority?: boolean; className?: string }) {
@@ -21,7 +20,7 @@ export function Logo({ compact = false, priority = false, className = "" }: { co
         height={264}
         priority={priority}
         sizes="200px"
-        className={compact ? "h-auto w-[min(124px,calc(100vw-232px))] sm:w-[176px]" : "h-12 w-auto"}
+        className={compact ? "h-auto w-[124px] sm:w-[176px]" : "h-12 w-auto"}
       />
     </span>
   );

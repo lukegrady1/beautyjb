@@ -54,7 +54,8 @@ export function Header() {
               <span className="hidden xl:inline">{phone}</span>
             </a>
           )}
-          <BookButton label="Request Appointment" className="btn-sm max-sm:!min-h-9 max-sm:!px-2.5 max-sm:!text-[12.5px]" arrow={false} />
+          {/* Hidden under 768px: the hero CTA and the bottom MobileActionBar (md:hidden) cover requests there. */}
+          <BookButton label="Request Appointment" className="btn-sm max-md:!hidden" arrow={false} />
           <MobileMenu />
         </div>
       </div>

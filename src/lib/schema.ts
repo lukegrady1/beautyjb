@@ -3,6 +3,8 @@ import type { FaqItem, Photo } from "@/content/services";
 import { services } from "@/content/services";
 import { published } from "@/content/faq";
 import { photos } from "@/content/photos";
+import { priceGroups } from "@/content/prices";
+import { weddings } from "@/content/weddings";
 import {
   city,
   email,
@@ -24,13 +26,43 @@ import {
   Entities are linked by @id so Google reads one connected graph:
   HairSalon (#salon) ← founder/worksFor → Person (#jennifer)
   HairSalon → hasOfferCatalog → Service (/services/<slug>/#service)
+  HairSalon → hasOfferCatalog → OfferCatalog (/services/#prices), the price menu
   WebSite / WebPage → publisher / about → HairSalon
+
+  Every price on the site is a starting price ("$50+"), so offers carry a
+  PriceSpecification with minPrice, never a fixed price.
 */
 
 export const salonId = `${siteUrl}/#salon`;
 export const personId = `${siteUrl}/#jennifer`;
 export const websiteId = `${siteUrl}/#website`;
 export const serviceId = (path: string) => `${siteUrl}${path}#service`;
+
+export const priceMenuId = `${siteUrl}/services/#prices`;
+
+/** "$85+" → 85. Anything that isn't a number (blank, "Inquire") → undefined. */
+export function startingPrice(price?: string | number | null) {
+  if (!site.showPrices || price == null || price === "") return undefined;
+  const n = typeof price === "number" ? price : Number(price.replace(/[^0-9.]/g, ""));
+  return Number.isFinite(n) && n > 0 ? n : undefined;
+}
+
+/** Offer whose price is a "starting at" figure. Left price-less when there's no number. */
+function startingOffer(min: number | undefined, extra: Record<string, unknown> = {}) {
+  return clean({
+    "@type": "Offer",
+    ...extra,
+    priceCurrency: min != null ? "USD" : undefined,
+    priceSpecification: min != null ? { "@type": "PriceSpecification", minPrice: min, priceCurrency: "USD" } : undefined,
+  });
+}
+
+/** Starting prices of the main services; add-ons are left out so priceRange doesn't undersell. */
+const menuPrices = () =>
+  priceGroups
+    .filter((g) => g.id !== "addons")
+    .flatMap((g) => g.items.map((i) => startingPrice(i.price)))
+    .filter((n): n is number => n != null);
 
 const abs = (src: string) => (src.startsWith("http") ? src : `${siteUrl}${src}`);
 
@@ -81,6 +113,13 @@ export function salonSchema() {
     image: [photos.portrait.src, photos.hero.src, ...services.map((s) => s.image.src)].filter(Boolean).map(abs),
     telephone: phone ?? undefined,
     email: email ?? undefined,
+    priceRange: menuPrices().length ? `$${Math.min(...menuPrices())}+` : undefined,
+    currenciesAccepted: "USD",
+    // By appointment only (no fixed hours to publish), so the phone line is the reservations contact.
+    contactPoint: phone
+      ? { "@type": "ContactPoint", telephone: phone, contactType: "reservations", areaServed: "US", availableLanguage: "English" }
+      : undefined,
+    audience: { "@type": "PeopleAudience", suggestedGender: "female", audienceType: "Women" },
     address: hasAddress
       ? {
           "@type": "PostalAddress",
@@ -109,17 +148,48 @@ export function salonSchema() {
       "@type": "OfferCatalog",
       name: "Hair services",
       itemListElement: [
-        ...services.map((s) => ({
-          "@type": "Offer",
-          itemOffered: { "@type": "Service", "@id": serviceId(`/services/${s.slug}/`), name: s.name },
-        })),
-        {
-          "@type": "Offer",
+        ...services.map((s) =>
+          startingOffer(startingPrice(s.price), {
+            itemOffered: { "@type": "Service", "@id": serviceId(`/services/${s.slug}/`), name: s.name },
+          }),
+        ),
+        startingOffer(weddingMin(), {
           itemOffered: { "@type": "Service", "@id": serviceId("/weddings/"), name: "Bridal & Wedding Hair" },
-        },
+        }),
+        ...(site.showPrices ? [{ "@type": "OfferCatalog", "@id": priceMenuId, name: "Price menu" }] : []),
       ],
     },
     ...reviewSchema(),
+  });
+}
+
+const weddingMin = () => {
+  const ns = weddings.services.map((w) => startingPrice(w.price)).filter((n): n is number => n != null);
+  return ns.length ? Math.min(...ns) : undefined;
+};
+
+/** The /services/#prices menu as an OfferCatalog: one sub-catalog per group, starting prices as minPrice. */
+export function priceMenuSchema() {
+  if (!site.showPrices) return null;
+  return clean({
+    "@context": "https://schema.org",
+    "@type": "OfferCatalog",
+    "@id": priceMenuId,
+    name: `${site.name} price menu`,
+    description: "Starting prices. The final price is confirmed at your consultation.",
+    url: priceMenuId,
+    provider: { "@id": salonId },
+    itemListElement: priceGroups.map((g) => ({
+      "@type": "OfferCatalog",
+      name: g.title,
+      description: g.blurb,
+      itemListElement: g.items.map((i) =>
+        startingOffer(startingPrice(i.price), {
+          itemOffered: { "@type": "Service", name: i.name, description: i.note, provider: { "@id": salonId } },
+          offeredBy: { "@id": salonId },
+        }),
+      ),
+    })),
   });
 }
 
@@ -171,7 +241,18 @@ export function websiteSchema() {
   };
 }
 
-export function serviceSchema(opts: { name: string; serviceType: string; description: string; path: string; image?: Photo }) {
+export function serviceSchema(opts: {
+  name: string;
+  serviceType: string;
+  description: string;
+  path: string;
+  image?: Photo;
+  /** Starting price, e.g. "$50+". */
+  price?: string;
+  /** Priced sub-services (e.g. wedding updo / blowout / makeup). */
+  offers?: { name: string; price?: string }[];
+}) {
+  const min = startingPrice(opts.price);
   return clean({
     "@context": "https://schema.org",
     "@type": "Service",
@@ -183,6 +264,12 @@ export function serviceSchema(opts: { name: string; serviceType: string; descrip
     image: opts.image ? imageObject(opts.image) : undefined,
     provider: { "@id": salonId },
     areaServed: areaServed(),
+    audience: { "@type": "PeopleAudience", suggestedGender: "female" },
+    offers: opts.offers?.length
+      ? opts.offers.map((o) => startingOffer(startingPrice(o.price), { name: o.name, url: `${siteUrl}${opts.path}`, offeredBy: { "@id": salonId } }))
+      : min != null
+        ? startingOffer(min, { url: `${siteUrl}${opts.path}`, offeredBy: { "@id": salonId } })
+        : undefined,
   });
 }
 

@@ -34,7 +34,20 @@ export default function WeddingsPage() {
     <>
       <JsonLd
         data={[
-          serviceSchema({ name: "Bridal & Wedding Hair", serviceType: "Bridal hair and makeup", description, path: "/weddings/", image: work.pearlPins }),
+          serviceSchema({
+            name: "Bridal & Wedding Hair",
+            serviceType: "Bridal hair and makeup",
+            description,
+            path: "/weddings/",
+            image: work.pearlPins,
+            // Same starting prices as the service cards; makeup has no price yet, so its offer carries none.
+            offers: [
+              { name: "Simple Updo", price: "$85+" },
+              { name: "Intricate Updo", price: "$100+" },
+              { name: "Blowout & Style", price: weddings.services.find((w) => w.name === "Blowout")?.price },
+              { name: "Wedding Makeup", price: weddings.services.find((w) => w.name === "Makeup")?.price },
+            ],
+          }),
           faqSchema(faq),
         ]}
       />

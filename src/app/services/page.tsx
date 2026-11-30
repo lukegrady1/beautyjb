@@ -9,7 +9,7 @@ import { PriceMenu } from "@/components/PriceMenu";
 import { ServiceRow } from "@/components/ServiceRow";
 import { published, servicesFaq } from "@/content/faq";
 import { services } from "@/content/services";
-import { faqSchema } from "@/lib/schema";
+import { faqSchema, priceMenuSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 import { inCity } from "@/lib/site";
 
@@ -24,7 +24,7 @@ const faq = published(servicesFaq);
 export default function ServicesPage() {
   return (
     <>
-      <JsonLd data={faqSchema(faq)} />
+      <JsonLd data={[priceMenuSchema(), faqSchema(faq)]} />
       <PageHero
         crumbs={[{ name: "Services", path: "/services/" }]}
         eyebrow="Services"

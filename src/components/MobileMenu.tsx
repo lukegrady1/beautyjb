@@ -84,7 +84,7 @@ export function MobileMenu() {
           >
             {/* Same structure as the site header (border on the outer box, 80/96px bar inside), so the logo and the X sit exactly where the logo and the menu button were. */}
             <div className="border-b border-line/70">
-              <div className="container-x flex h-20 items-center justify-between md:h-24">
+              <div className="container-x flex h-16 items-center justify-between sm:h-20 md:h-24">
                 <Link href="/" onClick={() => setOpen(false)} aria-label="Beauty JB home" className="shrink-0 rounded-lg">
                   <Logo compact />
                 </Link>

@@ -21,7 +21,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line/70 bg-bg/85 backdrop-blur-md">
-      <div className="container-x flex h-20 items-center justify-between gap-1.5 sm:gap-4 md:h-24">
+      <div className="container-x flex h-16 items-center justify-between gap-1.5 sm:h-20 sm:gap-4 md:h-24">
         <Link href="/" aria-label="Beauty JB home" className="shrink-0 rounded-lg">
           <Logo compact priority />
         </Link>
@@ -54,7 +54,7 @@ export function Header() {
               <span className="hidden xl:inline">{phone}</span>
             </a>
           )}
-          <BookButton label="Request Appointment" className="btn-sm max-sm:!min-h-10 max-sm:!px-2.5 max-sm:!text-[12.5px]" arrow={false} />
+          <BookButton label="Request Appointment" className="btn-sm max-sm:!min-h-9 max-sm:!px-2.5 max-sm:!text-[12.5px]" arrow={false} />
           <MobileMenu />
         </div>
       </div>

@@ -10,15 +10,14 @@ import Script from "next/script";
   This component only renders the iframe and loads GHL's form_embed.js, which
   resizes the iframe to fit the form (and the thank-you message) as it changes.
 
-  Served from the agency's white-label host for now. Once beautyjb.com's DNS is
-  available, connect forms.beautyjb.com as the sub-account's branded domain and
-  switch FORM_HOST to it.
+  Served from forms.beautyjb.com, the sub-account's branded domain (CNAME to
+  brand.ludicrous.cloud in Netlify DNS, connected Nov 30 2026).
 
   minHeight sits just under the form's shortest (desktop) height so the card
   doesn't collapse while the resize script loads, without leaving a gap under
   the button once it has.
 */
-const FORM_HOST = "https://api.fynnd.co";
+const FORM_HOST = "https://forms.beautyjb.com";
 const EMBED_SCRIPT = `${FORM_HOST}/js/form_embed.js`;
 
 export const GHL_FORMS = {

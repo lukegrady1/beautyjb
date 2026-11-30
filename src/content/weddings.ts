@@ -61,4 +61,4 @@ export const weddings = {
   ] as Photo[],
 };
 
-export const weddingServiceOptions = ["Updo", "Blowout", "Makeup", "Trial"];
+export const weddingServiceOptions = ["Updo", "Blowout", "Makeup"];

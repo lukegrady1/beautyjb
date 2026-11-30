@@ -25,6 +25,10 @@ export function telHref(p: string) {
   return `tel:${digits.startsWith("+") ? digits : `+1${digits}`}`;
 }
 
+export function smsHref(p: string) {
+  return telHref(p).replace("tel:", "sms:");
+}
+
 export const addressLines = hasAddress
   ? [a.street, `${city}${region ? `, ${region}` : ""}${isSet(a.postal) ? ` ${a.postal}` : ""}`]
   : [];
@@ -66,5 +70,8 @@ export function formatTime(t: string) {
   const hr = h % 12 || 12;
   return `${hr}${m ? `:${String(m).padStart(2, "0")}` : ""} ${suffix}`;
 }
+
+/** "Tuesday – Saturday" → "Tue – Sat" for tight spots. */
+export const shortDays = (d: string) => d.replace(/(Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*day/g, "$1");
 
 export { site };

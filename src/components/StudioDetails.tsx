@@ -27,6 +27,23 @@ export function StudioDetails({ showMap = true }: { showMap?: boolean }) {
           </div>
         </div>
       )}
+      {site.hours.length === 0 && (
+        <div className="flex gap-4">
+          <Clock aria-hidden size={22} strokeWidth={1.5} className="mt-1 shrink-0 text-accent" />
+          <div className="flex-1">
+            <h3 className="text-[14px] font-semibold uppercase tracking-[0.16em] text-ink">{site.availability.summary}</h3>
+            <dl className="mt-2 max-w-[340px] space-y-1">
+              {site.availability.days.map((d) => (
+                <div key={d.day} className="flex justify-between gap-6">
+                  <dt>{d.day}</dt>
+                  <dd className="text-ink">{d.note}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-3 text-sm">{site.clientele}</p>
+          </div>
+        </div>
+      )}
       {site.hours.length > 0 && (
         <div className="flex gap-4">
           <Clock aria-hidden size={22} strokeWidth={1.5} className="mt-1 shrink-0 text-accent" />
@@ -78,4 +95,4 @@ export function StudioDetails({ showMap = true }: { showMap?: boolean }) {
   );
 }
 
-export const hasStudioDetails = () => addressLines.length > 0 || site.hours.length > 0;
+export const hasStudioDetails = () => addressLines.length > 0 || site.hours.length > 0 || site.availability.days.length > 0;

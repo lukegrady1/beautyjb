@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Clock, Heart, Palette, Scissors, Sparkles } from "lucide-react";
-import { ArchFrame } from "@/components/ArchFrame";
+import { ArrowRight, CalendarHeart, Clock, Heart, Palette, Scissors, Sparkles } from "lucide-react";
 import { BookButton, Button } from "@/components/Button";
 import { CTABand } from "@/components/CTABand";
 import { FeatureCard } from "@/components/FeatureCard";
 import { GallerySlider } from "@/components/GallerySlider";
+import { HeroPhotos, type HeroLayout } from "@/components/HeroPhotos";
 import { JsonLd } from "@/components/JsonLd";
 import { Photo } from "@/components/Photo";
 import { ProcessStepsCompact } from "@/components/ProcessSteps";
@@ -20,14 +20,17 @@ import { services } from "@/content/services";
 import { site } from "@/content/site.config";
 import { websiteSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
-import { inCity, inCityState } from "@/lib/site";
+import { inCity, inCityState, shortDays } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: `${site.name} | Hair Color, Cuts & Bridal Hair${inCityState}`,
-  description: `Hair designer ${site.owner} brings ${site.yearsExperience} years of artistry to color, highlights, razor and texture cuts, and wedding hair${inCity}. Book your consultation.`,
+  description: `Women’s hair designer ${site.owner} brings ${site.yearsExperience} years of artistry to color, highlights, razor and texture cuts, and wedding hair${inCity}. Request an appointment.`,
   path: "/",
   absolute: true,
 });
+
+/* Hero photo arrangement: "diagonal" | "feature" | "arch" | "overlap". */
+const HERO_LAYOUT: HeroLayout = "feature";
 
 /* Section heading + optional link on the right: the shared Stevie rhythm. */
 function SectionHead({
@@ -64,27 +67,51 @@ export default function Home() {
     <>
       <JsonLd data={websiteSchema()} />
 
-      {/* 1. Hero: text left, rounded photo right */}
+      {/* 1. Hero: vision-led intro left, two curl portraits right */}
       <section className="relative overflow-hidden">
-        <div className="container-x grid gap-10 pt-10 pb-16 sm:pt-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-14 lg:pt-20 lg:pb-24">
+        <div className="container-x grid gap-10 pt-10 pb-16 sm:pt-16 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-14 lg:pt-20 lg:pb-24">
           <div>
-            <h1 className="h1">
+            <p className="eyebrow">The Artistry of Beauty</p>
+            <h1 className="h1 mt-4">
               Hair Color, Cuts &amp; Bridal Hair{inCityState && <em>{inCityState}</em>}
             </h1>
             <p className="lead mt-5 max-w-lg">
-              Custom color, face-shaped cuts and wedding-day hair with {site.owner}, a hair designer who still loves every day
-              behind the chair.
+              Beauty isn&rsquo;t something we put on a woman. It&rsquo;s something we bring out of her. For{" "}
+              {site.yearsExperience} years, {site.owner} has treated every head of hair as a work of art: color, shape and
+              movement designed for you alone.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <BookButton className="w-full sm:w-auto sm:min-w-[15rem]" />
             </div>
             <p className="mt-5 flex items-center gap-2 text-sm">
-              <Clock aria-hidden size={16} className="shrink-0 text-accent" />
-              Color, highlights &amp; cut in about 1 hr 45 min · Dry cutting specialist
+              <CalendarHeart aria-hidden size={16} className="shrink-0 text-accent" />
+              {site.availability.summary} · {shortDays(site.availability.days[0].day)}, Mondays by special appointment
             </p>
           </div>
-          <div className="mx-auto w-full max-w-[17.5rem] sm:max-w-md lg:max-w-none">
-            <ArchFrame photo={photos.hero} priority />
+          <HeroPhotos photos={[photos.hero, photos.heroSecond, photos.heroThird]} layout={HERO_LAYOUT} />
+        </div>
+      </section>
+
+      {/* 1b. Vision: Jennifer's philosophy before the service list (her request, Nov 2026) */}
+      <section aria-labelledby="vision-heading" className="section bg-accent-tint">
+        <div className="container-x grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16" data-reveal>
+          <div>
+            <p className="eyebrow">My Vision</p>
+            <h2 id="vision-heading" className="h2 mt-3">
+              Every woman is the canvas, never the template.
+            </h2>
+          </div>
+          <div className="space-y-4 text-[1.05rem] leading-relaxed">
+            <p>
+              Hair is my artistry and my passion. When you sit in my chair, I&rsquo;m not following a trend or a formula.
+              I&rsquo;m studying how your hair moves, the warmth in your skin and the life you live, then designing color and
+              shape that belong to you.
+            </p>
+            <p>
+              My vision for Beauty JB is a calm, private studio, by appointment only, where every woman is seen, heard and
+              leaves feeling like the most beautiful version of herself.
+            </p>
+            <p className="pt-2 text-lg font-semibold text-ink">— {site.owner}</p>
           </div>
         </div>
       </section>
@@ -96,7 +123,7 @@ export default function Home() {
             id="services-heading"
             eyebrow="Services"
             title="Color, cuts, and everything in between."
-            link={{ href: "/services/", label: "All services" }}
+            link={{ href: "/services/#prices", label: "Services & prices" }}
           />
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {services.map((s, i) => (

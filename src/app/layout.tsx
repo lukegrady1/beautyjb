@@ -19,7 +19,7 @@ const sans = Manrope({
   display: "swap",
 });
 
-const description = `Hair designer ${site.owner} brings ${site.yearsExperience} years of artistry to color, highlights, razor and texture cuts, and wedding hair${inCity}. Book your consultation.`;
+const description = `Hair designer ${site.owner} brings ${site.yearsExperience} years of artistry to color, highlights, razor and texture cuts, and wedding hair${inCity}. Request an appointment.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

@@ -75,7 +75,7 @@ export function salonSchema() {
     "@id": salonId,
     name: site.name,
     slogan: site.tagline,
-    description: `Hair salon${city ? ` in ${city}` : ""} where hair designer ${site.owner} offers custom color, highlights and lowlights, dry razor and texture cuts, Brazilian straightening and bridal hair.`,
+    description: `Women's hair salon${city ? ` in ${city}` : ""}, open by appointment only, where hair designer ${site.owner} offers custom color, highlights and lowlights, dry razor and texture cuts, Brazilian straightening and bridal hair.`,
     url: siteUrl,
     logo: isSet(site.logo) ? abs(site.logo) : undefined,
     image: [photos.portrait.src, photos.hero.src, ...services.map((s) => s.image.src)].filter(Boolean).map(abs),

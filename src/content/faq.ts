@@ -27,13 +27,22 @@ export const experienceFaq: FaqItem[] = [
   {
     q: "Can I book with David?",
     a: "Jennifer's partner David flies in every two weeks to work in the studio. Ask about his schedule when you get in touch.",
+    draft: true, // hidden with the Meet David section until we have his photo
   },
 ];
 
 export const servicesFaq: FaqItem[] = [
   {
-    q: "Do you list prices?",
-    a: "Every head of hair is different, so pricing is discussed at your consultation once we know exactly what you need.",
+    q: "Are your prices fixed?",
+    a: "Every price on the menu is a starting price. Your final price is confirmed at your consultation, once we know your hair's length and thickness and exactly what your service involves. A women's haircut starts at $50.",
+  },
+  {
+    q: "Do you cut men's or children's hair?",
+    a: "No. Beauty JB is a women's salon, so the services here are for women's hair only.",
+  },
+  {
+    q: "What are your hours?",
+    a: "The studio is open by appointment only, usually Tuesday through Saturday. Mondays are available by special appointment. Call or text (919) 628-6288 to book.",
   },
   {
     q: "What if I don't see the service I want?",

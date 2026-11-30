@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/Button";
+import { CallTextPanel } from "@/components/CallTextPanel";
 import { GhlForm } from "@/components/GhlForm";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
@@ -9,16 +10,19 @@ import { StudioDetails } from "@/components/StudioDetails";
 import { site } from "@/content/site.config";
 import { webPageSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
-import { bookingIsExternal, inCity } from "@/lib/site";
+import { bookingIsExternal, inCity, phone } from "@/lib/site";
 
-const metaDescription = `Request a consultation with hair designer Jennifer Bauduin for color, highlights, cuts, Brazilian straightening or wedding hair${inCity}.`;
+const metaDescription = `Request an appointment with hair designer Jennifer Bauduin for color, highlights, cuts, Brazilian straightening or wedding hair${inCity}.`;
 
 export const metadata: Metadata = pageMetadata({
-  title: `Book an Appointment | ${site.name} Hair Designer${inCity}`,
+  title: `Request an Appointment | ${site.name} Hair Designer${inCity}`,
   description: metaDescription,
   path: "/contact/",
   absolute: true,
 });
+
+/* Where the "call or text" panel sits: "card" | "hero" | "band" | "sidebar". */
+const CALL_SPOT = "band" as "card" | "hero" | "band" | "sidebar";
 
 export default function ContactPage() {
   return (
@@ -26,15 +30,21 @@ export default function ContactPage() {
       <JsonLd data={webPageSchema({ type: "ContactPage", name: `Contact ${site.name}`, description: metaDescription, path: "/contact/" })} />
       <PageHero
         crumbs={[{ name: "Contact", path: "/contact/" }]}
-        eyebrow="Book & contact"
+        eyebrow="Appointments & contact"
         title={
           <>
             Your chair is <em>waiting.</em>
           </>
         }
-        lead="New clients start with a consultation. Tell us a little about your hair and Jennifer will reach out to set it up."
+        media={CALL_SPOT === "hero" ? <CallTextPanel /> : undefined}
+        lead={`New clients start with a consultation. Call or text Jennifer${phone ? ` at ${phone}` : ""}, or send a request below and she'll reach out to set it up.`}
       />
-      <section id="book" aria-labelledby="form-heading" className="pb-20 lg:pb-28">
+      <section id="book" aria-labelledby="form-heading" className="scroll-mt-28 pb-20 lg:pb-28">
+        {CALL_SPOT === "band" && (
+          <div className="container-x mb-12">
+            <CallTextPanel wide onInk />
+          </div>
+        )}
         <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Phones: the wedding card sits below the form, so point brides to their form up front. */}
           <p className="-mb-8 text-[15px] lg:hidden">
@@ -45,8 +55,9 @@ export default function ContactPage() {
             </Link>
           </p>
           <div className="card p-6 sm:p-10 lg:col-span-7">
+            {CALL_SPOT === "card" && <CallTextPanel className="mb-8" />}
             <h2 id="form-heading" className="h3 !text-[28px]">
-              Request a consultation
+              {phone && CALL_SPOT === "card" ? "Or request an appointment online" : "Request an appointment"}
             </h2>
             {bookingIsExternal && (
               <div className="mt-5 flex flex-col items-start gap-3 border-b border-line pb-8">
@@ -61,6 +72,7 @@ export default function ContactPage() {
             </div>
           </div>
           <aside aria-labelledby="details-heading" className="lg:col-span-5">
+            {CALL_SPOT === "sidebar" && <CallTextPanel className="mb-6" />}
             {/* Wedding inquiries go to the dedicated form at the bottom of /weddings/. */}
             <div className="mb-10 hidden rounded-2xl border border-line bg-accent-tint p-6 sm:p-7 lg:block">
               <h2 className="h3 !text-[24px]">Planning a wedding?</h2>

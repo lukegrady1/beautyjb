@@ -14,16 +14,16 @@ export function isActive(pathname: string, href: string) {
 
 /*
   Sticky header, Stevie Cain pattern: beige glass bar, logo left, links
-  centre, phone + Book pills right. On a phone: logo, Book, menu.
+  centre, phone + Request Appointment pills right. On a phone: logo, Request Appointment, menu.
 */
 export function Header() {
   const pathname = usePathname();
 
   return (
     <header className="sticky top-0 z-50 border-b border-line/70 bg-bg/85 backdrop-blur-md">
-      <div className="container-x flex h-20 items-center justify-between gap-4 md:h-24">
+      <div className="container-x flex h-20 items-center justify-between gap-1.5 sm:gap-4 md:h-24">
         <Link href="/" aria-label="Beauty JB home" className="shrink-0 rounded-lg">
-          <Logo />
+          <Logo compact priority />
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
@@ -47,14 +47,14 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-1.5 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           {phone && (
             <a href={telHref(phone)} className="btn btn-secondary btn-sm !hidden !px-3 sm:!inline-flex md:!px-4" aria-label={`Call ${phone}`}>
               <Phone aria-hidden size={18} strokeWidth={2} />
               <span className="hidden xl:inline">{phone}</span>
             </a>
           )}
-          <BookButton label="Book Now" className="btn-sm" arrow={false} />
+          <BookButton label="Request Appointment" className="btn-sm max-sm:!min-h-10 max-sm:!px-2.5 max-sm:!text-[12.5px]" arrow={false} />
           <MobileMenu />
         </div>
       </div>

@@ -46,6 +46,15 @@ const driveWeddings: GalleryItem[] = [
   fromPhoto("weddings", work.pearlPinsMirror),
 ];
 
+const driveWork: GalleryItem[] = [
+  fromPhoto("color", work.blondeBouncyCurls),
+  fromPhoto("weddings", work.auburnRinglets),
+  fromPhoto("color", work.copperBlonde),
+  fromPhoto("weddings", work.jeweledComb),
+  fromPhoto("color", work.dimensionalBlonde),
+  fromPhoto("color", work.blondeVoluminous),
+];
+
 /* Round-robin the categories so the "All" view reads as a mix, not in blocks. */
 function interleave(...lists: GalleryItem[][]): GalleryItem[] {
   const out: GalleryItem[] = [];
@@ -58,6 +67,7 @@ function interleave(...lists: GalleryItem[][]): GalleryItem[] {
 const igBy = (c: GalleryCategory) => igWork.filter((p) => p.category === c).map((p) => fromPhoto(c, p));
 
 export const gallery: GalleryItem[] = interleave(
+  driveWork,
   igBy("color"),
   [...driveWeddings, ...igBy("weddings")],
   igBy("cuts"),
@@ -65,6 +75,10 @@ export const gallery: GalleryItem[] = interleave(
 
 /** A mixed, hand-picked set for the homepage slider. */
 export const featuredGallery: GalleryItem[] = [
+  fromPhoto("color", work.copperBlonde),
+  fromPhoto("color", work.dimensionalBlonde),
+  fromPhoto("weddings", work.jeweledComb),
+  fromPhoto("color", work.blondeVoluminous),
   fromPhoto("color", ig.brunetteToBlondeBalayage),
   fromPhoto("weddings", work.braidedCrown),
   fromPhoto("cuts", ig.angledBob),

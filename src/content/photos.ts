@@ -27,17 +27,27 @@ export const work = {
   braidSide: real("/images/weddings/updo-braid-side.webp", "Double braid sweeping into a curled updo, styled in the Beauty JB studio", 1209, 1600),
   brideFamily: real("/images/weddings/bride-with-family.webp", "Bride in a lace gown with her mother and family on the wedding day", 1097, 1600),
   ceremony: real("/images/weddings/bride-outdoor-ceremony.webp", "Bride with a textured updo at an outdoor autumn ceremony", 812, 1600),
+  // Second Drive set (Jennifer's picks for the front page, Nov 2026)
+  auburnRinglets: real("/images/work/auburn-ringlet-curls-half-up.webp", "Long auburn hair in defined ringlet curls with a braided half-up crown, by Beauty JB", 649, 874),
+  blondeBouncyCurls: real("/images/work/blonde-balayage-bouncy-curls.webp", "Long blonde balayage styled in bouncy, glossy curls, by Beauty JB", 665, 881),
+  dimensionalBlonde: real("/images/work/dimensional-blonde-layers.webp", "Dimensional blonde highlights on soft, curled layers, by Beauty JB", 665, 881),
+  blondeVoluminous: real("/images/work/blonde-voluminous-curls.webp", "Shoulder-length blonde balayage with full, voluminous curls, by Beauty JB", 402, 462),
+  copperBlonde: real("/images/work/copper-blonde-long-curls.webp", "Long copper hair with golden blonde ribbons in loose curls, by Beauty JB", 649, 874),
+  jeweledComb: real("/images/weddings/textured-updo-jeweled-comb.webp", "Textured curled updo finished with a jeweled comb, by Beauty JB", 649, 874),
 };
 
 export const photos = {
-  // Home hero: a hair result rather than the About portrait, so the two pages don't repeat.
-  hero: { ...ig.brunetteSpiralCurls, alt: "Long brunette hair with soft dimensional color, styled in spiral curls by Beauty JB" },
+  // Home hero: the curl photos Jennifer picked for the front page (Drive, Nov 2026).
+  hero: work.auburnRinglets,
+  heroSecond: work.blondeBouncyCurls,
+  heroThird: work.pearlPins, // same as the first Weddings hero photo
   portrait: jennifer,
   david: ph("PHOTO: David", "David, hair designer at the Beauty JB studio", 800, 800),
   studio: [
-    ph("PHOTO: Studio wide shot", "Inside the Beauty JB hair studio", 1200, 900),
-    ph("PHOTO: Studio chair detail", "Styling chair in the Beauty JB studio"),
-    ph("PHOTO: Studio color bar", "Color station at the Beauty JB studio", 1000, 800),
+    real("/images/studio/studio-styling-chair.webp", "White tufted styling chair at the Beauty JB studio in Raleigh", 649, 874),
+    real("/images/studio/studio-chair-and-shampoo-bowl.webp", "Styling chair and shampoo bowl inside the Beauty JB studio", 649, 874),
+    real("/images/studio/studio-shampoo-station.webp", "Shampoo station and color cart at the Beauty JB studio", 649, 874),
+    real("/images/studio/studio-dryer-corner.webp", "Hooded dryer and product cabinet in the Beauty JB studio", 649, 874),
   ],
   // Generic stock shots, one per step (free Unsplash licence). Swap for studio photos when we have them.
   experience: [

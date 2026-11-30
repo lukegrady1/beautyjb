@@ -216,7 +216,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Meet David */}
+      {/* Meet David: hidden until we have a photo of him (Nov 2026).
       <section aria-labelledby="david-heading" className="section bg-bg-alt">
         <div className="container-x grid items-center gap-10 md:grid-cols-12 md:gap-16">
           <div className="md:col-span-4" data-reveal>
@@ -236,6 +236,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      */}
 
       {/* Studio */}
       <section aria-labelledby="studio-heading" className="section">
@@ -246,16 +247,16 @@ export default function AboutPage() {
               Bold and modern, <em>like the work.</em>
             </h2>
           </div>
-          <div className="mt-12 grid gap-4 md:grid-cols-12">
-            <div className="md:col-span-7 md:row-span-2" data-reveal>
-              <Photo photo={photos.studio[0]} className="aspect-[4/3] h-full rounded-sm" sizes="(min-width: 768px) 60vw, 100vw" />
-            </div>
-            <div className="md:col-span-5" data-reveal style={delay(1)}>
-              <Photo photo={photos.studio[1]} className="aspect-[4/3] rounded-sm" sizes="(min-width: 768px) 40vw, 100vw" />
-            </div>
-            <div className="md:col-span-5" data-reveal style={delay(2)}>
-              <Photo photo={photos.studio[2]} className="aspect-[4/3] rounded-sm" sizes="(min-width: 768px) 40vw, 100vw" />
-            </div>
+          <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            {photos.studio.map((p, i) => (
+              <div key={p.src} data-reveal style={delay(i)} className={i % 2 ? "lg:mt-10" : ""}>
+                <Photo
+                  photo={p}
+                  className="placeholder-tile aspect-[3/4] rounded-[1.5rem] border border-line shadow-lift"
+                  sizes="(min-width: 1024px) 22vw, 45vw"
+                />
+              </div>
+            ))}
           </div>
         </div>
       </section>

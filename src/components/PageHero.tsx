@@ -19,9 +19,9 @@ export function PageHero({
 }) {
   return (
     <section>
-      <div className="container-x pt-8 pb-10 sm:pt-10 sm:pb-14">
+      <div className="container-x pt-10 pb-10 sm:pt-16 sm:pb-14 lg:pt-20">
         <Breadcrumbs items={crumbs} />
-        <div className={`mt-8 grid gap-10 sm:mt-10 ${media ? "lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-14" : ""}`}>
+        <div className={`grid gap-10 ${media ? "lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-14" : ""}`}>
           <div className={media ? "" : "max-w-3xl"}>
             {eyebrow && <p className="eyebrow">{eyebrow}</p>}
             <h1 className={`h1 ${eyebrow ? "mt-3" : ""}`}>{title}</h1>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Building2, Car } from "lucide-react";
+import { Building2, Car, Check } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CTABand } from "@/components/CTABand";
 import { FAQ } from "@/components/FAQ";
@@ -9,6 +9,7 @@ import { PackageCard } from "@/components/PackageCard";
 import { Photo } from "@/components/Photo";
 import { PressRow } from "@/components/PressRow";
 import { delay } from "@/lib/reveal";
+import { CallTextPanel } from "@/components/CallTextPanel";
 import { GhlForm } from "@/components/GhlForm";
 import { published, weddingFaq } from "@/content/faq";
 import { photos, work } from "@/content/photos";
@@ -39,10 +40,10 @@ export default function WeddingsPage() {
       />
 
       {/* Hero */}
-      <section className="pt-8 pb-16 lg:pt-12 lg:pb-24">
+      <section className="pt-10 pb-16 sm:pt-16 lg:pt-20 lg:pb-24">
         <div className="container-x">
           <Breadcrumbs items={[{ name: "Weddings", path: "/weddings/" }]} />
-          <div className="mx-auto mt-10 max-w-[860px] text-center lg:mt-14">
+          <div className="mx-auto max-w-[860px] text-center">
             <p className="eyebrow justify-center">Weddings</p>
             <h1 className="h1 mt-5">
               Wedding hair &amp; makeup<em>{inCity}</em>
@@ -85,11 +86,14 @@ export default function WeddingsPage() {
             {weddings.services.map((s, i) => {
               const price = site.showPrices && isSet(s.price) ? s.price : null;
               return (
-                <div key={s.name} className="card card-hover p-7 text-center" data-reveal style={delay(i)}>
+                <div key={s.name} className="card card-hover flex flex-col p-7 text-center" data-reveal style={delay(i)}>
                   <h3 className="h3 !text-[28px]">{s.title}</h3>
                   <span className="gold-rule mt-5" aria-hidden />
                   <p className="mt-5">{s.blurb}</p>
-                  {price && <p className="mt-5 font-display text-[22px] text-ink">{price}</p>}
+                  <p className="mt-auto pt-5 text-[12px] font-semibold uppercase tracking-[0.16em] text-ink-soft">{s.per}</p>
+                  {/* Price + note rows keep their height when empty, so the "Per …" labels line up across cards. */}
+                  <p className="mt-1 min-h-[2.0625rem] font-display text-[22px] text-ink">{price}</p>
+                  <p className="mt-1 min-h-[1.25rem] text-sm">{price && s.note}</p>
                 </div>
               );
             })}
@@ -141,14 +145,20 @@ export default function WeddingsPage() {
           </div>
           {weddings.packagesComingSoon ? (
             <div className="card mx-auto mt-12 max-w-[640px] p-8 text-center sm:p-10" data-reveal>
-              <span className="chip">Coming soon</span>
-              <h3 className="h3 mt-5 !text-[26px]">Package details &amp; pricing are on the way.</h3>
-              <p className="mx-auto mt-3 max-w-[460px]">
-                In the meantime, tell us about your day and Jennifer will put together the right plan and quote for you and
-                your party.
+              <h3 className="h3 !text-[26px]">Bridal party packages</h3>
+              <ul className="mx-auto mt-5 max-w-[460px] space-y-2.5 text-left">
+                {weddings.packageHighlights.map((h) => (
+                  <li key={h} className="flex gap-3">
+                    <Check aria-hidden size={18} strokeWidth={2} className="mt-1 shrink-0 text-accent" />
+                    {h}
+                  </li>
+                ))}
+              </ul>
+              <p className="mx-auto mt-6 max-w-[460px] border-t border-line pt-6 font-semibold text-ink">
+                Reach out to Jennifer to plan your party&rsquo;s package.
               </p>
-              <a href="#inquire" className="btn btn-primary mt-7">
-                Ask About Pricing
+              <a href="#inquire" className="btn btn-primary mt-5">
+                Plan Your Package
               </a>
             </div>
           ) : (
@@ -180,13 +190,16 @@ export default function WeddingsPage() {
 
       {/* Inquiry form */}
       <section id="inquire" aria-labelledby="inquire-heading" className="section scroll-mt-20 bg-bg-alt md:scroll-mt-24">
+        <div className="container-x mb-12">
+          <CallTextPanel wide onInk />
+        </div>
         <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4" data-reveal>
             <p className="eyebrow">Inquire</p>
             <h2 id="inquire-heading" className="h2 mt-4">
               Tell us about <em>your</em> day.
             </h2>
-            <p className="lead mt-6">Share the details and Jennifer will reach out to talk through availability and plans.</p>
+            <p className="lead mt-6">Or share the details here and Jennifer will reach out to talk through availability and plans.</p>
           </div>
           <div className="card p-6 sm:p-10 lg:col-span-8">
             <GhlForm form="wedding" />

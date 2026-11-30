@@ -82,18 +82,21 @@ export function MobileMenu() {
             tabIndex={-1}
             className="outline-none fixed inset-0 z-[60] flex flex-col bg-bg lg:hidden"
           >
-            <div className="container-x flex h-20 items-center justify-between border-b border-line/70">
-              <Link href="/" onClick={() => setOpen(false)} aria-label="Beauty JB home">
-                <Logo />
-              </Link>
-              <button
-                type="button"
-                className="-mr-2 inline-flex h-11 w-11 items-center justify-center text-ink"
-                aria-label="Close menu"
-                onClick={() => setOpen(false)}
-              >
-                <X aria-hidden size={26} strokeWidth={1.5} />
-              </button>
+            {/* Same structure as the site header (border on the outer box, 80/96px bar inside), so the logo and the X sit exactly where the logo and the menu button were. */}
+            <div className="border-b border-line/70">
+              <div className="container-x flex h-20 items-center justify-between md:h-24">
+                <Link href="/" onClick={() => setOpen(false)} aria-label="Beauty JB home" className="shrink-0 rounded-lg">
+                  <Logo compact />
+                </Link>
+                <button
+                  type="button"
+                  className="-mr-2 inline-flex h-11 w-11 items-center justify-center text-ink"
+                  aria-label="Close menu"
+                  onClick={() => setOpen(false)}
+                >
+                  <X aria-hidden size={26} strokeWidth={1.5} />
+                </button>
+              </div>
             </div>
             <nav aria-label="Mobile" className="container-x flex-1 overflow-y-auto pt-4">
               <ul>

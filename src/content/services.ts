@@ -61,6 +61,7 @@ export const services: Service[] = [
       "Refreshing color that has faded or turned brassy",
       "Anyone who wants color that grows out gracefully",
     ],
+    price: "$100+",
     image: ig.copperRedColor,
     beforeAfter: [
       {
@@ -108,6 +109,7 @@ export const services: Service[] = [
       "Bringing depth back to over-lightened hair",
       "Low-maintenance dimension between visits",
     ],
+    price: "$90+",
     image: ig.brunetteToBlondeBalayage,
     beforeAfter: [
       {
@@ -154,6 +156,7 @@ export const services: Service[] = [
       "Wavy and curly hair that should be cut the way it actually lives",
       "Anyone ready for a change, or a better version of what they have",
     ],
+    price: "$50+",
     image: ig.angledBob,
     beforeAfter: [
       {
@@ -201,6 +204,7 @@ export const services: Service[] = [
       "Curls you'd like to soften, not erase",
       "Anyone who wants an easier morning routine",
     ],
+    price: "$210+",
     image: ig.sleekBlondeStraight,
     beforeAfter: [
       {

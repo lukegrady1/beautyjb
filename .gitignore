@@ -46,3 +46,6 @@ next-env.d.ts
 # Client source photos (400MB of HEIC/MOV); web copies live in public/images.
 /_source-photos/
 /qa-screens/
+
+# raw client photos (converted copies live in public/images)
+/photo-originals/

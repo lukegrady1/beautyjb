@@ -1,4 +1,5 @@
 import { experienceFaq, published, servicesFaq, weddingFaq } from "@/content/faq";
+import { formatPrice, priceGroups } from "@/content/prices";
 import { services } from "@/content/services";
 import { weddings } from "@/content/weddings";
 import { addressLines, email, inCityState, phone, site, siteUrl, socialLinks } from "@/lib/site";
@@ -25,12 +26,19 @@ export function GET() {
     ...(phone ? [`- Phone: ${phone}`] : []),
     ...(email ? [`- Email: ${email}`] : []),
     ...site.hours.map((h) => `- ${h.day}: ${h.open}–${h.close}`),
+    `- Hours: ${site.availability.summary} (${site.availability.days.map((d) => `${d.day}: ${d.note.toLowerCase()}`).join("; ")})`,
+    `- Clientele: ${site.clientele}`,
     ...socialLinks.map(([name, href]) => `- ${name}: ${href}`),
     "",
     "## Services",
     "",
     ...services.map((s) => `- [${s.name}](${url(`/services/${s.slug}/`)}): ${s.short}`),
     "",
+    "## Price menu",
+    "",
+    "All prices are starting prices (\"and up\"); the final price is set at the consultation.",
+    "",
+    ...priceGroups.flatMap((g) => [`### ${g.title}`, "", ...g.items.map((i) => `- ${i.name}: ${formatPrice(i.price)}`), ""]),
     "## Weddings",
     "",
     `- [Wedding hair and makeup](${url("/weddings/")}): ${weddings.services.map((w) => `${w.title}: ${w.blurb}`).join(" ")}`,

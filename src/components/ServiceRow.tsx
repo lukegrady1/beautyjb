@@ -4,7 +4,7 @@ import { site } from "@/content/site.config";
 import type { Service } from "@/content/services";
 import { isSet } from "@/lib/site";
 
-/** Editorial service row for /services/ (not a price table). */
+/** Editorial service row for /services/. The full price table is <PriceMenu />. */
 export function ServiceRow({ service, index }: { service: Service; index: number }) {
   const price = site.showPrices && isSet(service.price) ? service.price : null;
   const duration = site.showPrices && isSet(service.duration) ? service.duration : null;
@@ -28,6 +28,7 @@ export function ServiceRow({ service, index }: { service: Service; index: number
       </div>
       <div className="text-[14px] font-medium md:text-right">
         {duration && <p className="text-ink">{duration}</p>}
+        {price && <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-ink-soft">Starting at</p>}
         <p className={price ? "font-display text-[22px] text-ink" : "text-ink-soft"}>{price ?? "Pricing at consultation"}</p>
       </div>
     </li>

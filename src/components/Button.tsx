@@ -46,12 +46,12 @@ export function Button({ href, children, variant = "primary", arrow = false, cla
 }
 
 export function BookButton({
-  label = "Book a Consultation",
+  label = "Request an Appointment",
   variant = "primary",
   className = "",
   arrow = true,
 }: {
-  label?: string;
+  label?: React.ReactNode;
   variant?: Variant;
   className?: string;
   arrow?: boolean;

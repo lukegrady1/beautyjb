@@ -21,7 +21,7 @@ export function Footer() {
             <Logo />
           </Link>
           <p className="mt-4 max-w-sm text-on-ink-soft">
-            Hair design by {site.owner}. {site.yearsExperience} years of artistry in color, cuts and bridal hair.
+            Hair design by {site.owner}. {site.yearsExperience} years of artistry in women&rsquo;s color, cuts and bridal hair.
           </p>
           <address className="mt-5 space-y-1.5 text-sm not-italic">
             {addressLines.map((l) => (
@@ -47,6 +47,19 @@ export function Footer() {
               </p>
             )}
           </address>
+          {site.hours.length === 0 && (
+            <div className="mt-5 max-w-xs text-sm">
+              <p className="font-semibold">{site.availability.summary}</p>
+              <dl className="mt-1.5 space-y-1">
+                {site.availability.days.map((d) => (
+                  <div key={d.day} className="flex justify-between gap-4">
+                    <dt>{d.day}</dt>
+                    <dd className="text-on-ink-soft">{d.note}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
           {site.hours.length > 0 && (
             <dl className="mt-5 max-w-xs space-y-1 text-sm">
               {site.hours.map((h) => (
@@ -101,7 +114,7 @@ export function Footer() {
         </nav>
 
         <div className="flex flex-col gap-3 sm:flex-row md:flex-col">
-          <BookButton label="Book Now" arrow={false} className="!bg-bg !text-accent-deep hover:!bg-white" />
+          <BookButton label="Request Appointment" arrow={false} className="!bg-bg !text-accent-deep hover:!bg-white" />
           {phone ? (
             <a href={telHref(phone)} className={outlineLight}>
               Call {phone}

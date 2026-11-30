@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { BeforeAfterTabs } from "@/components/BeforeAfterTabs";
+// import { BeforeAfterTabs } from "@/components/BeforeAfterTabs"; // restore with the before & after section
 import { BookButton, TextLink } from "@/components/Button";
 import { CTABand } from "@/components/CTABand";
 import { FAQ } from "@/components/FAQ";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
+import { PriceMenu } from "@/components/PriceMenu";
 import { ServiceRow } from "@/components/ServiceRow";
 import { published, servicesFaq } from "@/content/faq";
 import { services } from "@/content/services";
@@ -13,8 +14,8 @@ import { pageMetadata } from "@/lib/seo";
 import { inCity } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: `Hair Services${inCity}: Color, Highlights, Razor Cuts`,
-  description: `Hair color, highlights and lowlights, razor and texture cuts and Brazilian straightening${inCity}, by hair designer Jennifer Bauduin. Every cut done dry.`,
+  title: `Hair Services & Prices${inCity}: Color, Highlights, Razor Cuts`,
+  description: `Hair color, highlights and lowlights, razor and texture cuts and Brazilian straightening${inCity}, by hair designer Jennifer Bauduin. Women's haircuts from $50, color from $100.`,
   path: "/services/",
 });
 
@@ -28,7 +29,7 @@ export default function ServicesPage() {
         crumbs={[{ name: "Services", path: "/services/" }]}
         eyebrow="Services"
         title={<>Hair services{inCity}</>}
-        lead="A focused menu of what Jennifer does best. Anything else, we'll talk about in your consultation."
+        lead="A focused menu of what Jennifer does best, for women's hair only. Anything else, we'll talk about in your consultation."
       />
 
       <section aria-labelledby="menu-heading" className="pb-16 lg:pb-24">
@@ -48,7 +49,26 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section aria-labelledby="ba-heading" className="section bg-bg-alt">
+      <section id="prices" aria-labelledby="prices-heading" className="section scroll-mt-28 bg-accent-tint">
+        <div className="container-x">
+          <div className="max-w-2xl" data-reveal>
+            <p className="eyebrow">Price menu</p>
+            <h2 id="prices-heading" className="h2 mt-3">
+              Every price is a starting point.
+            </h2>
+            <p className="lead mt-5">
+              All prices are &ldquo;and up.&rdquo; Your final price is set at your consultation, based on your hair&rsquo;s
+              length, thickness and the time your service takes.
+            </p>
+          </div>
+          <div className="mt-10">
+            <PriceMenu />
+          </div>
+        </div>
+      </section>
+
+      {/* Before & after: hidden until we have real before/after photos (Nov 2026).
+      <section aria-labelledby="ba-heading" className="section">
         <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-4" data-reveal>
             <p className="eyebrow">Before &amp; after</p>
@@ -64,6 +84,7 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
+      */}
 
       <section aria-labelledby="unsure-heading" className="section on-ink">
         <div className="container-x flex flex-col items-start gap-8 lg:flex-row lg:items-end lg:justify-between" data-reveal>

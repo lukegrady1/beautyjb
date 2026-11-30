@@ -5,7 +5,7 @@ import { CalendarHeart, Phone } from "lucide-react";
 import { bookHref, bookingIsExternal, phone, telHref } from "@/lib/site";
 
 /*
-  Phones only (≤768px): two equal buttons, Call and Book, pinned to the
+  Phones only (≤768px): two equal buttons, Call and Request, pinned to the
   bottom once the visitor scrolls past the hero. Her clients are on phones.
 */
 export function MobileActionBar() {
@@ -39,7 +39,7 @@ export function MobileActionBar() {
             className="btn btn-primary flex-1 !px-4"
             {...(bookingIsExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           >
-            <CalendarHeart aria-hidden size={18} strokeWidth={1.5} /> Book
+            <CalendarHeart aria-hidden size={18} strokeWidth={1.5} /> Request
           </a>
         </div>
       </div>

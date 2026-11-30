@@ -1,4 +1,4 @@
-import { getService, services } from "@/content/services";
+import { services } from "@/content/services";
 import { ogImage } from "@/lib/og";
 
 export const dynamic = "force-static";
@@ -10,7 +10,6 @@ export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
 }
 
-export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
-  const s = getService((await params).slug);
-  return ogImage(s?.h1 ?? "Hair services", "Services · Beauty JB");
+export default async function Image() {
+  return ogImage();
 }

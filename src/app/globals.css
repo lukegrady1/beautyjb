@@ -32,6 +32,7 @@
   --accent-deep: #111111;
   --accent-light: #f6d3d7;
   --accent-tint: #fbeeef;
+  --accent-bright: #ff6b78; /* red type on black bands (passes AA) */
 
   /* Metallic detail, used sparingly */
   --gold: #b8975a;
@@ -66,6 +67,7 @@
   --color-accent-deep: var(--accent-deep);
   --color-accent-light: var(--accent-light);
   --color-accent-tint: var(--accent-tint);
+  --color-accent-bright: var(--accent-bright);
   --color-gold: var(--gold);
   --color-gold-soft: var(--gold-soft);
   --color-silver: var(--silver);
@@ -181,7 +183,23 @@ body {
   }
   .on-ink .h1 em,
   .on-ink .h2 em {
-    color: var(--gold-soft);
+    color: var(--accent-bright);
+  }
+  /* Light cards sitting on a dark band keep dark type. */
+  .on-ink .card,
+  .on-red .card {
+    color: var(--ink-soft);
+  }
+  .on-ink .card .h3,
+  .on-red .card .h3 {
+    color: var(--ink);
+  }
+  .on-red .h1,
+  .on-red .h2,
+  .on-red .h3,
+  .on-red .h1 em,
+  .on-red .h2 em {
+    color: #fff;
   }
 
   .lead {
@@ -207,7 +225,10 @@ body {
     color: var(--accent);
   }
   .on-ink .eyebrow {
-    color: var(--gold-soft);
+    color: var(--accent-bright);
+  }
+  .on-red .eyebrow {
+    color: rgb(255 255 255 / 0.85);
   }
 
   /* ---------- Layout ---------- */
@@ -235,6 +256,11 @@ body {
   .on-ink {
     background: var(--accent-deep);
     color: var(--on-ink-soft);
+  }
+  /* Red band: solid accent with white type (COLOR_LEVEL in theme.ts). */
+  .on-red {
+    background: var(--accent);
+    color: rgb(255 255 255 / 0.9);
   }
 
   /* ---------- Buttons ---------- */
@@ -296,6 +322,21 @@ body {
   .on-ink .btn-primary:hover {
     background: #fff;
   }
+  .on-red .btn-primary {
+    background: #fff;
+    color: var(--accent);
+  }
+  .on-red .btn-primary:hover {
+    background: var(--bg);
+  }
+  .on-red .btn-secondary {
+    color: #fff;
+    box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.7);
+  }
+  .on-red .btn-secondary:hover {
+    background: #fff;
+    color: var(--accent);
+  }
   .on-ink .btn-secondary {
     color: #fff;
     box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.55);
@@ -337,7 +378,13 @@ body {
     color: var(--on-ink);
   }
   .on-ink .text-link:hover {
-    color: var(--gold-soft);
+    color: var(--accent-bright);
+  }
+  .on-red .text-link {
+    color: #fff;
+  }
+  .on-red .text-link:hover {
+    color: var(--accent-light);
   }
 
   .prose-link {

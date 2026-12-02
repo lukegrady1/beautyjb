@@ -10,7 +10,7 @@ const socialIcons: Record<string, LucideIcon | undefined> = { Instagram, Faceboo
 
 /* Black footer (Stevie's sage-deep footer): brand + visit, links, CTAs. */
 export function Footer() {
-  const linkCls = "text-on-ink transition-colors hover:text-gold-soft";
+  const linkCls = "text-on-ink transition-colors hover:text-accent-bright";
   const outlineLight = "btn text-white shadow-[inset_0_0_0_1.5px_rgb(255_255_255/0.55)] hover:bg-white/10";
 
   return (
@@ -135,7 +135,7 @@ export function Footer() {
           <ul className="flex flex-wrap gap-x-5 gap-y-1">
             {legalNav.map((n) => (
               <li key={n.href}>
-                <Link href={n.href} className="transition-colors hover:text-gold-soft">
+                <Link href={n.href} className="transition-colors hover:text-accent-bright">
                   {n.label}
                 </Link>
               </li>

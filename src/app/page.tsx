@@ -18,6 +18,7 @@ import { ig } from "@/content/instagram";
 import { photos } from "@/content/photos";
 import { services } from "@/content/services";
 import { site } from "@/content/site.config";
+import { COLOR_LEVEL } from "@/content/theme";
 import { websiteSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 import { inCity, inCityState, shortDays } from "@/lib/site";
@@ -93,7 +94,7 @@ export default function Home() {
       </section>
 
       {/* 1b. Vision: Jennifer's philosophy before the service list (her request, Nov 2026) */}
-      <section aria-labelledby="vision-heading" className="section bg-accent-tint">
+      <section aria-labelledby="vision-heading" className={`section ${COLOR_LEVEL === "bold" ? "on-red" : "bg-accent-tint"}`}>
         <div className="container-x grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16" data-reveal>
           <div>
             <p className="eyebrow">My Vision</p>
@@ -111,7 +112,7 @@ export default function Home() {
               My vision for Beauty JB is a calm, private studio, by appointment only, where every woman is seen, heard and
               leaves feeling like the most beautiful version of herself.
             </p>
-            <p className="pt-2 text-lg font-semibold text-ink">— {site.owner}</p>
+            <p className={`pt-2 text-lg font-semibold ${COLOR_LEVEL === "bold" ? "text-white" : "text-ink"}`}>— {site.owner}</p>
           </div>
         </div>
       </section>
@@ -228,7 +229,7 @@ export default function Home() {
       </section>
 
       {/* 5. The experience (part of About) */}
-      <section aria-labelledby="exp-heading" className="section bg-accent-tint">
+      <section aria-labelledby="exp-heading" className={`section ${COLOR_LEVEL === "tints" ? "bg-accent-tint" : "on-ink"}`}>
         <div className="container-x">
           <SectionHead
             id="exp-heading"

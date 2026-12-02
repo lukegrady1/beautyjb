@@ -11,3 +11,12 @@ export const theme = {
   accent: "#C8102E",
   gold: "#B8975A",
 };
+
+/*
+  How much colour the homepage carries (client asked for "a little more", 2026-12-02):
+  "tints"  pale pink bands only (the look before this change)
+  "bands"  closing "Your chair is waiting" band in solid red, Four Steps section in black
+  "bold"   "bands" plus the My Vision section in solid red
+*/
+export type ColorLevel = "tints" | "bands" | "bold";
+export const COLOR_LEVEL = "bands" as ColorLevel;

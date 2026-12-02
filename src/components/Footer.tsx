@@ -8,7 +8,7 @@ import { Logo } from "./Logo";
 
 const socialIcons: Record<string, LucideIcon | undefined> = { Instagram, Facebook };
 
-/* Deep wine footer (Stevie's sage-deep footer): brand + visit, links, CTAs. */
+/* Black footer (Stevie's sage-deep footer): brand + visit, links, CTAs. */
 export function Footer() {
   const linkCls = "text-on-ink transition-colors hover:text-gold-soft";
   const outlineLight = "btn text-white shadow-[inset_0_0_0_1.5px_rgb(255_255_255/0.55)] hover:bg-white/10";

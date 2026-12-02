@@ -4,7 +4,7 @@ import { phone, smsHref, telHref } from "@/lib/site";
 /*
   Short "call or text Jennifer" band, used above the forms on /contact/
   and /weddings/. `wide` puts the line and buttons side by side; `onInk`
-  is the deep-wine version.
+  is the black version.
 */
 export function CallTextPanel({ wide = false, onInk = false, className = "" }: { wide?: boolean; onInk?: boolean; className?: string }) {
   if (!phone) return null;

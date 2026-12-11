@@ -10,6 +10,8 @@ import { MobileActionBar } from "@/components/MobileActionBar";
 import { RevealObserver } from "@/components/RevealObserver";
 import { salonSchema } from "@/lib/schema";
 import { inCity, siteUrl } from "@/lib/site";
+import { GoogleAnalytics } from "@next/third-parties/google";
+import { SiteAnalytics } from "@/components/SiteAnalytics";
 
 /* Manrope everywhere, same as the Stevie Cain build: headings carry weight
    and tight tracking, body text stays crisp on a phone. */
@@ -64,7 +66,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Footer />
         <MobileActionBar />
         <RevealObserver />
+        <SiteAnalytics />
       </body>
+      {process.env.NEXT_PUBLIC_GA_ID && <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />}
     </html>
   );
 }

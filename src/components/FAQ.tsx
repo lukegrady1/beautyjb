@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import { Plus } from "lucide-react";
 import type { FaqItem } from "@/content/services";
+import { linkPhones } from "@/components/PhoneText";
 
 /* Accordion. Draft items are filtered out by the caller (see published()). */
 export function FAQ({ items }: { items: FaqItem[] }) {
@@ -37,7 +38,7 @@ export function FAQ({ items }: { items: FaqItem[] }) {
               </button>
             </h3>
             <div id={panel} role="region" aria-labelledby={btn} hidden={!isOpen} className="max-w-[680px] pb-6">
-              <p>{item.a}</p>
+              <p>{linkPhones(item.a)}</p>
             </div>
           </div>
         );

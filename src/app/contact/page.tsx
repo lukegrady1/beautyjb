@@ -11,6 +11,7 @@ import { site } from "@/content/site.config";
 import { webPageSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 import { bookingIsExternal, inCity, phone } from "@/lib/site";
+import { linkPhones } from "@/components/PhoneText";
 
 const metaDescription = `Request an appointment with hair designer Jennifer Bauduin for color, highlights, cuts, Brazilian straightening or wedding hair${inCity}.`;
 
@@ -37,7 +38,7 @@ export default function ContactPage() {
           </>
         }
         media={CALL_SPOT === "hero" ? <CallTextPanel /> : undefined}
-        lead={`New clients start with a consultation. Call or text Jennifer${phone ? ` at ${phone}` : ""}, or send a request below and she'll reach out to set it up.`}
+        lead={linkPhones(`New clients start with a consultation. Call or text Jennifer${phone ? ` at ${phone}` : ""}, or send a request below and she'll reach out to set it up.`)}
       />
       <section id="book" aria-labelledby="form-heading" className="scroll-mt-28 pb-20 lg:pb-28">
         {CALL_SPOT === "band" && (
